@@ -929,10 +929,17 @@ $np=\text{120}\times\text{0.9}=\text{108}>5$ and $nq=\text{120}\times\text{0.1}=
 
 `r hide("Hint")`
 
+Once the sample mean and sample standard deviation have been obtained, make sure you know the formula for constructing each kind of confidence interval.
+
+Since this will use the *sample standard deviation*, $s$, this will be a confidence interval which uses $t$-values.
+
 `r unhide()`
 
 `r hide("Answer")`
 
+Assume that the height of a Nordmann fir is normally distributed.
+
+\(\left(\text{173.79},\text{182.71}\right)\) centimetres.
 
 `r unhide()`
 
@@ -946,11 +953,20 @@ $np=\text{120}\times\text{0.9}=\text{108}>5$ and $nq=\text{120}\times\text{0.1}=
 
 `r hide("Hint")`
 
+A confidence interval can be thought of as a *range of plausible values*.
+
+If a value lies outside the confidence interval then this gives evidence to suggest it may *not be the right value*.
+
+However, a value lying *inside* the interval doesn't mean there is *evidence to suggest it is right*. This links with *not rejecting* the null hypothesis not leading to a conclusion that the evidence *supports* the data*.
+
 `r unhide()`
 
 `r hide("Answer")`
 
+(a) \(\left(\text{291.34},\text{301.66}\right)\) ml.
 
+(b) Since 300 ml lies within the interval, there is insufficient evidence to support a claim that the population mean volume of hot chocolate is different than the stated 300ml.
+        
 `r unhide()`
 
 `r hide("Solution")`
@@ -963,9 +979,14 @@ $np=\text{120}\times\text{0.9}=\text{108}>5$ and $nq=\text{120}\times\text{0.1}=
 
 `r hide("Hint")`
 
+For part (a), remember the the sample proportion's approximate normality comes from the *normal approximation to the binomial*. This explains the link in their conditions for validity.
+
 `r unhide()`
 
 `r hide("Answer")`
+
+(a) \(n\hat{p}=\text{74}>5\) and \(n\hat{q}=\text{126}>5\), so a normal approximation is appropriate.
+(b) \(\left(\text{0.314},\text{0.426}\right)\).
 
 `r unhide()`
 
@@ -985,10 +1006,13 @@ $np=\text{120}\times\text{0.9}=\text{108}>5$ and $nq=\text{120}\times\text{0.1}=
 
 `r hide("Hint")`
 
+We have the *observed* frequencies for the 150 cards. What are the *expected* frequencies under the null hypothesis?
 
 `r unhide()`
 
 `r hide("Answer")`
+
+Since $\text{45.307}>\text{7.815}$, reject $\text{H}_{\text{0}}$ at the 5\% level of significance. There is sufficient evidence to suggest that the four festive card designs are not purchased equally often.
 
 `r unhide()`
 
@@ -1003,10 +1027,17 @@ $np=\text{120}\times\text{0.9}=\text{108}>5$ and $nq=\text{120}\times\text{0.1}=
 
 `r hide("Hint")`
 
+For part (a), grab your stats calculator and the *Bpd* function to find your *expected* frequencies, noting that you are looking to, in effect, *redistribute* those 80 observations.
+
+For (b), what are the *conditions* for the *binomial distribution*?
+
 `r unhide()`
 
 `r hide("Answer")`
 
+(a) Since $\text{4.046}<\text{4.605}$, do not reject $\text{H}_{\text{0}}$ at the 10\% level of significance. There is insufficient evidence to suggest that the data do not fit a binomial distribution with $n=\text{4}$ and $p=\text{0.2}$.
+
+(b) If some presents are more difficult to wrap than others, the probability of a present being returned would not be constant.
 
 `r unhide()`
 
@@ -1029,11 +1060,17 @@ $np=\text{120}\times\text{0.9}=\text{108}>5$ and $nq=\text{120}\times\text{0.1}=
 
 `r hide("Hint")`
 
+(a) It would be easy to mix up the sigma limits formulae and the confidence interval formulae. *Don't.*
+
+(b) The Data Booklet contains the WECO rules. If a rule has been broken, be specific: *which, and when?*.
 
 `r unhide()`
 
 `r hide("Answer")`
 
+(a) $\text{UCL}=\text{500}+3\left(\dfrac{\text{12}}{\sqrt{\text{9}}}\right)=\text{512}$ grams.
+        
+(b) The process is not under statistical control because the sample mean for sample 7 is 513 grams, which is above the upper control limit of 512 grams.
 
 `r unhide()`
 
@@ -1047,9 +1084,13 @@ $np=\text{120}\times\text{0.9}=\text{108}>5$ and $nq=\text{120}\times\text{0.1}=
 
 `r hide("Hint")`
 
+As with the previous question, *know your limits!*
+
 `r unhide()`
 
 `r hide("Answer")`
+
+$\text{UCL}=\text{0.08}+2\sqrt{\dfrac{\text{0.08}\times\text{0.92}}{\text{100}}}=\text{0.134}$, to 3 decimal places.
 
 `r unhide()`
 
