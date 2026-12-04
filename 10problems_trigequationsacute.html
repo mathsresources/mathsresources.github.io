@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+ <meta charset="UTF-8">
+
+ <meta
+ name="viewport"
+ content="width=device-width, initial-scale=1"
+ >
+
+ <title>10 Problems: Trigonometric Equations</title>
+
+ <link
+ rel="icon"
+ type="image/x-icon"
+ href="/images/favicon.ico"
+ >
+
+ <link rel="stylesheet" href="style.css">
+
+ <!-- MathJax -->
+
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [["\\(", "\\)"]],
+ displayMath: [["\\[", "\\]"]]
+ }
+ };
+ </script>
+
+ <script
+ defer
+ src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+ ></script>
+
+ <style>
+ * {
+ box-sizing: border-box;
+ }
+
+ html {
+ scroll-behavior: smooth;
+ }
+
+ body {
+ max-width: 850px;
+ margin: 40px auto;
+ padding: 20px;
+ font-family: Arial, sans-serif;
+ color: #222222;
+ background-color: #f7f7f7;
+ }
+
+ h1 {
+ margin-bottom: 10px;
+ color: #234b7c;
+ text-align: center;
+ }
+
+ .instructions {
+ margin-bottom: 20px;
+ color: #444444;
+ line-height: 1.6;
+ text-align: center;
+ }
+
+ .game-controls {
+ display: flex;
+ justify-content: center;
+ margin-bottom: 30px;
+ }
+
+ .reset-button {
+ padding: 10px 18px;
+ border: 2px solid #707070;
+ border-radius: 6px;
+ color: #333333;
+ background-color: #ffffff;
+ font-size: 1rem;
+ cursor: pointer;
+ }
+
+ .reset-button:hover {
+ color: #ffffff;
+ background-color: #555555;
+ }
+
+ .reset-button:focus {
+ outline: 3px solid #b9d2ed;
+ outline-offset: 2px;
+ }
+
+ .room {
+ display: none;
+ margin-bottom: 25px;
+ padding: 25px;
+ border: 2px solid #3568a8;
+ border-radius: 10px;
+ background-color: #eef5ff;
+ }
+
+ .room.visible {
+ display: block;
+ }
+
+ .room h2 {
+ margin-top: 0;
+ color: #234b7c;
+ }
+
+ .question {
+ margin-bottom: 14px;
+ font-size: 1.1rem;
+ line-height: 1.7;
+ }
+
+ .equation {
+ margin: 18px 0;
+ padding: 14px;
+ border-left: 5px solid #3568a8;
+ border-radius: 5px;
+ background-color: #ffffff;
+ font-size: 1.25rem;
+ line-height: 1.8;
+ text-align: center;
+ }
+
+ .answer-entry {
+ margin-top: 20px;
+ padding: 12px;
+ border: 2px solid transparent;
+ border-radius: 8px;
+ background-color: #ffffff;
+ transition:
+ background-color 0.2s,
+ border-color 0.2s;
+ }
+
+ .answer-entry.correct {
+ border-color: #71aa79;
+ background-color: #dff3e3;
+ }
+
+ .answer-entry.incorrect {
+ border-color: #d27b7b;
+ background-color: #f8dddd;
+ }
+
+ .answer-row {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ }
+
+ .answer-label {
+ flex: 0 0 110px;
+ font-weight: bold;
+ }
+
+ .answer-input {
+ flex: 1;
+ min-width: 0;
+ padding: 10px;
+ border: 1px solid #999999;
+ border-radius: 5px;
+ color: #222222;
+ background-color: #ffffff;
+ font-size: 1rem;
+ }
+
+ .answer-input:focus {
+ border-color: #3568a8;
+ outline: 3px solid #b9d2ed;
+ outline-offset: 1px;
+ }
+
+ .answer-input:disabled {
+ color: #222222;
+ background-color: #ffffff;
+ opacity: 1;
+ }
+
+ .answer-icon {
+ min-width: 35px;
+ font-size: 2rem;
+ font-weight: bold;
+ line-height: 1;
+ text-align: center;
+ }
+
+ .answer-entry.correct .answer-icon {
+ color: #287a37;
+ }
+
+ .answer-entry.incorrect .answer-icon {
+ color: #ad3030;
+ }
+
+ .button-row {
+ display: flex;
+ align-items: center;
+ justify-content: flex-end;
+ margin-top: 14px;
+ }
+
+ .check-button {
+ padding: 10px 18px;
+ border: none;
+ border-radius: 5px;
+ color: #ffffff;
+ background-color: #3568a8;
+ font-size: 1rem;
+ cursor: pointer;
+ }
+
+ .check-button:hover:not(:disabled) {
+ background-color: #244e80;
+ }
+
+ .check-button:focus {
+ outline: 3px solid #b9d2ed;
+ outline-offset: 2px;
+ }
+
+ .check-button:disabled {
+ background-color: #7b9abb;
+ cursor: default;
+ }
+
+ .feedback {
+ min-height: 24px;
+ margin: 10px 0 0;
+ font-weight: bold;
+ text-align: right;
+ }
+
+ .answer-entry.correct .feedback {
+ color: #287a37;
+ }
+
+ .answer-entry.incorrect .feedback {
+ color: #ad3030;
+ }
+
+ .final-room {
+ border-color: #b38b22;
+ background-color: #fff4c9;
+ }
+
+ .final-room h2 {
+ color: #795d12;
+ text-align: center;
+ }
+
+ .completion-message {
+ display: none;
+ margin-top: 20px;
+ padding: 25px;
+ border: 2px solid #71aa79;
+ border-radius: 10px;
+ color: #287a37;
+ background-color: #dff3e3;
+ font-size: 1.4rem;
+ font-weight: bold;
+ text-align: center;
+ }
+
+ .completion-message.visible {
+ display: block;
+ }
+
+ @media (max-width: 600px) {
+ body {
+ margin: 10px auto;
+ padding: 12px;
+ }
+
+ .room {
+ padding: 18px;
+ }
+
+ .answer-row {
+ flex-wrap: wrap;
+ }
+
+ .answer-label {
+ flex-basis: calc(100% - 45px);
+ }
+
+ .answer-input {
+ flex-basis: calc(100% - 45px);
+ }
+
+ .button-row {
+ justify-content: stretch;
+ }
+
+ .check-button {
+ flex: 1;
+ }
+
+ .feedback {
+ text-align: center;
+ }
+ }
+ </style>
+
+ <!-- Privacy-friendly analytics by Plausible -->
+
+ <script
+ async
+ src="https://plausible.io/js/pa-2VhzmnRfGrq9wRgciW3VF.js"
+ ></script>
+
+ <script>
+ window.plausible =
+ window.plausible ||
+ function () {
+ (plausible.q = plausible.q || []).push(arguments);
+ };
+
+ plausible.init =
+ plausible.init ||
+ function (options) {
+ plausible.o = options || {};
+ };
+
+ plausible.init();
+ </script>
+
+</head>
+
+<body>
+
+ <h1>10 Problems: Trigonometric Equations</h1>
+
+ <p class="instructions">
+ For each equation, find the acute angle \(x\) which is
+ a solution, where \(0&lt;x&lt;90\).<br>
+ Round the value of \(\sin x^{\circ}\), \(\cos x^{\circ}\), or \(\tan x^{\circ}\)
+ to three decimal places.<br>
+ Give each final answer to one decimal place.
+ </p>
+
+ <div class="game-controls">
+ <button
+ type="button"
+ class="reset-button"
+ id="resetButton"
+ >
+ Reset problems
+ </button>
+ </div>
+
+ <!-- PROBLEM 1 -->
+
+ <div
+ class="room visible"
+ id="room1"
+ data-answer="35.0"
+ data-next-room="room2"
+ >
+ <h2>Problem 1</h2>
+
+ <p class="question">
+ Find the acute angle \(a\) which is a solution of
+ the equation
+ </p>
+
+ <div class="equation">
+ \[
+ \sin x^{\circ}=0.573
+ \]
+ </div>
+
+ <p class="question">
+ Give your answer to one decimal place.
+ </p>
+
+ <div class="answer-entry">
+
+ <div class="answer-row">
+ <label
+ class="answer-label"
+ for="answer1"
+ >
+ \(x=\)
+ </label>
+
+ <input
+ type="text"
+ class="answer-input"
+ id="answer1"
+ placeholder="Enter the angle to 1 decimal place"
+ inputmode="decimal"
+ autocomplete="off"
+ aria-label="Angle for Problem 1"
+ >
+
+ <span
+ class="answer-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="button-row">
+ <button type="button" class="check-button">
+ Check
+ </button>
+ </div>
+
+ <p
+ class="feedback"
+ aria-live="polite"
+ ></p>
+
+ </div>
+ </div>
+
+ <!-- PROBLEM 2 -->
+
+ <div
+ class="room"
+ id="room2"
+ data-answer="65.3"
+ data-next-room="room3"
+ >
+ <h2>Problem 2</h2>
+
+ <p class="question">
+ Find the acute angle \(a\) which is a solution of
+ the equation
+ </p>
+
+ <div class="equation">
+ \[
+ \cos x^{\circ}=0.418
+ \]
+ </div>
+
+ <p class="question">
+ Give your answer to one decimal place.
+ </p>
+
+ <div class="answer-entry">
+
+ <div class="answer-row">
+ <label
+ class="answer-label"
+ for="answer2"
+ >
+ \(x=\)
+ </label>
+
+ <input
+ type="text"
+ class="answer-input"
+ id="answer2"
+ placeholder="Enter the angle to 1 decimal place"
+ inputmode="decimal"
+ autocomplete="off"
+ aria-label="Angle for Problem 2"
+ >
+
+ <span
+ class="answer-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="button-row">
+ <button type="button" class="check-button">
+ Check
+ </button>
+ </div>
+
+ <p
+ class="feedback"
+ aria-live="polite"
+ ></p>
+
+ </div>
+ </div>
+
+ <!-- PROBLEM 3 -->
+
+ <div
+ class="room"
+ id="room3"
+ data-answer="55.2"
+ data-next-room="room4"
+ >
+ <h2>Problem 3</h2>
+
+ <p class="question">
+ Find the acute angle \(a\) which is a solution of
+ the equation
+ </p>
+
+ <div class="equation">
+ \[
+ \tan x^{\circ}=1.437
+ \]
+ </div>
+
+ <p class="question">
+ Give your answer to one decimal place.
+ </p>
+
+ <div class="answer-entry">
+
+ <div class="answer-row">
+ <label
+ class="answer-label"
+ for="answer3"
+ >
+ \(x=\)
+ </label>
+
+ <input
+ type="text"
+ class="answer-input"
+ id="answer3"
+ placeholder="Enter the angle to 1 decimal place"
+ inputmode="decimal"
+ autocomplete="off"
+ aria-label="Angle for Problem 3"
+ >
+
+ <span
+ class="answer-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="button-row">
+ <button type="button" class="check-button">
+ Check
+ </button>
+ </div>
+
+ <p
+ class="feedback"
+ aria-live="polite"
+ ></p>
+
+ </div>
+ </div>
+
+ <!-- PROBLEM 4 -->
+
+ <div
+ class="room"
+ id="room4"
+ data-answer="41.8"
+ data-next-room="room5"
+ >
+ <h2>Problem 4</h2>
+
+ <p class="question">
+ Find the acute angle \(a\) which is a solution of
+ the equation
+ </p>
+
+ <div class="equation">
+ \[
+ 3\sin x^{\circ}=2
+ \]
+ </div>
+
+ <p class="question">
+ Give your answer to one decimal place.
+ </p>
+
+ <div class="answer-entry">
+
+ <div class="answer-row">
+ <label
+ class="answer-label"
+ for="answer4"
+ >
+ \(x=\)
+ </label>
+
+ <input
+ type="text"
+ class="answer-input"
+ id="answer4"
+ placeholder="Enter the angle to 1 decimal place"
+ inputmode="decimal"
+ autocomplete="off"
+ aria-label="Angle for Problem 4"
+ >
+
+ <span
+ class="answer-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="button-row">
+ <button type="button" class="check-button">
+ Check
+ </button>
+ </div>
+
+ <p
+ class="feedback"
+ aria-live="polite"
+ ></p>
+
+ </div>
+ </div>
+
+ <!-- PROBLEM 5 -->
+
+ <div
+ class="room"
+ id="room5"
+ data-answer="55.2"
+ data-next-room="room6"
+ >
+ <h2>Problem 5</h2>
+
+ <p class="question">
+ Find the acute angle \(a\) which is a solution of
+ the equation
+ </p>
+
+ <div class="equation">
+ \[
+ 7\cos x^{\circ}=4
+ \]
+ </div>
+
+ <p class="question">
+ Give your answer to one decimal place.
+ </p>
+
+ <div class="answer-entry">
+
+ <div class="answer-row">
+ <label
+ class="answer-label"
+ for="answer5"
+ >
+ \(x=\)
+ </label>
+
+ <input
+ type="text"
+ class="answer-input"
+ id="answer5"
+ placeholder="Enter the angle to 1 decimal place"
+ inputmode="decimal"
+ autocomplete="off"
+ aria-label="Angle for Problem 5"
+ >
+
+ <span
+ class="answer-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="button-row">
+ <button type="button" class="check-button">
+ Check
+ </button>
+ </div>
+
+ <p
+ class="feedback"
+ aria-live="polite"
+ ></p>
+
+ </div>
+ </div>
+
+ <!-- PROBLEM 6 -->
+
+ <div
+ class="room"
+ id="room6"
+ data-answer="35.5"
+ data-next-room="room7"
+ >
+ <h2>Problem 6</h2>
+
+ <p class="question">
+ Find the acute angle \(a\) which is a solution of
+ the equation
+ </p>
+
+ <div class="equation">
+ \[
+ 7\tan x^{\circ}=5
+ \]
+ </div>
+
+ <p class="question">
+ Give your answer to one decimal place.
+ </p>
+
+ <div class="answer-entry">
+
+ <div class="answer-row">
+ <label
+ class="answer-label"
+ for="answer6"
+ >
+ \(x=\)
+ </label>
+
+ <input
+ type="text"
+ class="answer-input"
+ id="answer6"
+ placeholder="Enter the angle to 1 decimal place"
+ inputmode="decimal"
+ autocomplete="off"
+ aria-label="Angle for Problem 6"
+ >
+
+ <span
+ class="answer-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="button-row">
+ <button type="button" class="check-button">
+ Check
+ </button>
+ </div>
+
+ <p
+ class="feedback"
+ aria-live="polite"
+ ></p>
+
+ </div>
+ </div>
+
+ <!-- PROBLEM 7 -->
+
+ <div
+ class="room"
+ id="room7"
+ data-answer="34.8"
+ data-next-room="room8"
+ >
+ <h2>Problem 7</h2>
+
+ <p class="question">
+ Find the acute angle \(a\) which is a solution of
+ the equation
+ </p>
+
+ <div class="equation">
+ \[
+ 7\sin x^{\circ}+1=5
+ \]
+ </div>
+
+ <p class="question">
+ Give your answer to one decimal place.
+ </p>
+
+ <div class="answer-entry">
+
+ <div class="answer-row">
+ <label
+ class="answer-label"
+ for="answer7"
+ >
+ \(x=\)
+ </label>
+
+ <input
+ type="text"
+ class="answer-input"
+ id="answer7"
+ placeholder="Enter the angle to 1 decimal place"
+ inputmode="decimal"
+ autocomplete="off"
+ aria-label="Angle for Problem 7"
+ >
+
+ <span
+ class="answer-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="button-row">
+ <button type="button" class="check-button">
+ Check
+ </button>
+ </div>
+
+ <p
+ class="feedback"
+ aria-live="polite"
+ ></p>
+
+ </div>
+ </div>
+
+ <!-- PROBLEM 8 -->
+
+ <div
+ class="room"
+ id="room8"
+ data-answer="48.2"
+ data-next-room="room9"
+ >
+ <h2>Problem 8</h2>
+
+ <p class="question">
+ Find the acute angle \(a\) which is a solution of
+ the equation
+ </p>
+
+ <div class="equation">
+ \[
+ 9\cos x^{\circ}-2=4
+ \]
+ </div>
+
+ <p class="question">
+ Give your answer to one decimal place.
+ </p>
+
+ <div class="answer-entry">
+
+ <div class="answer-row">
+ <label
+ class="answer-label"
+ for="answer8"
+ >
+ \(x=\)
+ </label>
+
+ <input
+ type="text"
+ class="answer-input"
+ id="answer8"
+ placeholder="Enter the angle to 1 decimal place"
+ inputmode="decimal"
+ autocomplete="off"
+ aria-label="Angle for Problem 8"
+ >
+
+ <span
+ class="answer-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="button-row">
+ <button type="button" class="check-button">
+ Check
+ </button>
+ </div>
+
+ <p
+ class="feedback"
+ aria-live="polite"
+ ></p>
+
+ </div>
+ </div>
+
+ <!-- PROBLEM 9 -->
+
+ <div
+ class="room"
+ id="room9"
+ data-answer="32.0"
+ data-next-room="room10"
+ >
+ <h2>Problem 9</h2>
+
+ <p class="question">
+ Find the acute angle \(a\) which is a solution of
+ the equation
+ </p>
+
+ <div class="equation">
+ \[
+ 8\tan x^{\circ}+1=6
+ \]
+ </div>
+
+ <p class="question">
+ Give your answer to one decimal place.
+ </p>
+
+ <div class="answer-entry">
+
+ <div class="answer-row">
+ <label
+ class="answer-label"
+ for="answer9"
+ >
+ \(x=\)
+ </label>
+
+ <input
+ type="text"
+ class="answer-input"
+ id="answer9"
+ placeholder="Enter the angle to 1 decimal place"
+ inputmode="decimal"
+ autocomplete="off"
+ aria-label="Angle for Problem 9"
+ >
+
+ <span
+ class="answer-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="button-row">
+ <button type="button" class="check-button">
+ Check
+ </button>
+ </div>
+
+ <p
+ class="feedback"
+ aria-live="polite"
+ ></p>
+
+ </div>
+ </div>
+
+ <!-- FINAL PROBLEM -->
+
+ <div
+ class="room final-room"
+ id="room10"
+ data-answer="45.6"
+ data-completion="complete"
+ >
+ <h2>Final Problem</h2>
+
+ <p class="question">
+ Find the acute angle \(a\) which is a solution of
+ the equation
+ </p>
+
+ <div class="equation">
+ \[
+ 7\sin x^{\circ}-2=3
+ \]
+ </div>
+
+ <p class="question">
+ Give your answer to one decimal place.
+ </p>
+
+ <div class="answer-entry">
+
+ <div class="answer-row">
+ <label
+ class="answer-label"
+ for="answer10"
+ >
+ \(x=\)
+ </label>
+
+ <input
+ type="text"
+ class="answer-input"
+ id="answer10"
+ placeholder="Enter the angle to 1 decimal place"
+ inputmode="decimal"
+ autocomplete="off"
+ aria-label="Angle for Problem 10"
+ >
+
+ <span
+ class="answer-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="button-row">
+ <button type="button" class="check-button">
+ Check
+ </button>
+ </div>
+
+ <p
+ class="feedback"
+ aria-live="polite"
+ ></p>
+
+ </div>
+
+ <div
+ class="completion-message"
+ id="completionMessage"
+ aria-live="polite"
+ >
+ ✓ Congratulations! You have completed all ten problems.
+ </div>
+
+ </div>
+
+ <!-- Game script -->
+
+ <script>
+ const rooms =
+ document.querySelectorAll(
+ ".room[data-answer]"
+ );
+
+ const resetButton =
+ document.getElementById(
+ "resetButton"
+ );
+
+ const completionMessage =
+ document.getElementById(
+ "completionMessage"
+ );
+
+ /*
+ Convert the entered answer into a number.
+
+ Accepted examples:
+ 35.0
+ 35.0°
+ 35.0 degrees
+ */
+
+ function parseAngle(value) {
+ const cleanedValue = value
+ .trim()
+ .toLowerCase()
+ .replace(/\s+/g, "")
+ .replace(/degrees?/g, "")
+ .replace(/°/g, "")
+ .replace(/−/g, "-");
+
+ if (cleanedValue === "") {
+ return NaN;
+ }
+
+ return Number(cleanedValue);
+ }
+
+ /*
+ Check that the answer has been written to exactly
+ one decimal place.
+
+ The degree symbol or the word "degrees" may be included.
+ */
+
+ function isWrittenToOneDecimalPlace(
+ value
+ ) {
+ const cleanedValue = value
+ .trim()
+ .toLowerCase()
+ .replace(/\s+/g, "")
+ .replace(/degrees?/g, "")
+ .replace(/°/g, "")
+ .replace(/−/g, "-");
+
+ return /^-?\d+\.\d$/.test(
+ cleanedValue
+ );
+ }
+
+ function revealNextRoom(room) {
+ const nextRoomId =
+ room.dataset.nextRoom;
+
+ if (!nextRoomId) {
+ return;
+ }
+
+ const nextRoom =
+ document.getElementById(
+ nextRoomId
+ );
+
+ if (!nextRoom) {
+ return;
+ }
+
+ nextRoom.classList.add(
+ "visible"
+ );
+
+ if (
+ window.MathJax &&
+ MathJax.typesetPromise
+ ) {
+ MathJax.typesetPromise(
+ [nextRoom]
+ );
+ }
+
+ nextRoom.scrollIntoView({
+ behavior: "smooth",
+ block: "center"
+ });
+
+ const nextInput =
+ nextRoom.querySelector(
+ ".answer-input"
+ );
+
+ if (nextInput) {
+ setTimeout(() => {
+ nextInput.focus();
+ }, 500);
+ }
+ }
+
+ function completeGame() {
+ completionMessage.classList.add(
+ "visible"
+ );
+
+ completionMessage.scrollIntoView({
+ behavior: "smooth",
+ block: "center"
+ });
+ }
+
+ rooms.forEach(room => {
+ const input =
+ room.querySelector(
+ ".answer-input"
+ );
+
+ const button =
+ room.querySelector(
+ ".check-button"
+ );
+
+ const answerEntry =
+ room.querySelector(
+ ".answer-entry"
+ );
+
+ const answerIcon =
+ room.querySelector(
+ ".answer-icon"
+ );
+
+ const feedback =
+ room.querySelector(
+ ".feedback"
+ );
+
+ function showCorrect() {
+ answerEntry.classList.remove(
+ "incorrect"
+ );
+
+ answerEntry.classList.add(
+ "correct"
+ );
+
+ answerIcon.textContent = "✓";
+
+ feedback.textContent =
+ "Correct.";
+
+ input.disabled = true;
+ button.disabled = true;
+
+ revealNextRoom(room);
+
+ if (
+ room.dataset.completion ===
+ "complete"
+ ) {
+ completeGame();
+ }
+ }
+
+ function showIncorrect(message) {
+ answerEntry.classList.remove(
+ "correct"
+ );
+
+ answerEntry.classList.add(
+ "incorrect"
+ );
+
+ answerIcon.textContent = "✕";
+ feedback.textContent = message;
+
+ input.focus();
+ input.select();
+ }
+
+ function checkAnswer() {
+ const enteredAnswer =
+ parseAngle(
+ input.value
+ );
+
+ const correctAnswer =
+ Number(
+ room.dataset.answer
+ );
+
+ const correctFormat =
+ isWrittenToOneDecimalPlace(
+ input.value
+ );
+
+ const tolerance = 0.000001;
+
+ const correctValue =
+ Number.isFinite(enteredAnswer) &&
+ Number.isFinite(correctAnswer) &&
+ Math.abs(
+ enteredAnswer - correctAnswer
+ ) < tolerance;
+
+ if (
+ correctValue &&
+ correctFormat
+ ) {
+ showCorrect();
+ } else if (
+ correctValue &&
+ !correctFormat
+ ) {
+ showIncorrect(
+ "The value is correct, but write the answer to one decimal place."
+ );
+ } else {
+ showIncorrect(
+ "Check your answer. Round the trigonometric value to three decimal places first, then give the angle to one decimal place."
+ );
+ }
+ }
+
+ button.addEventListener(
+ "click",
+ checkAnswer
+ );
+
+ input.addEventListener(
+ "keydown",
+ event => {
+ if (event.key === "Enter") {
+ checkAnswer();
+ }
+ }
+ );
+
+ input.addEventListener(
+ "input",
+ () => {
+ if (!input.disabled) {
+ answerEntry.classList.remove(
+ "correct",
+ "incorrect"
+ );
+
+ answerIcon.textContent = "";
+ feedback.textContent = "";
+ }
+ }
+ );
+ });
+
+ /*
+ Reset the activity.
+
+ This clears every answer, removes all ticks and crosses,
+ hides Problems 2 to 10, and returns to Problem 1.
+ */
+
+ resetButton.addEventListener(
+ "click",
+ () => {
+ rooms.forEach((room, index) => {
+ const input =
+ room.querySelector(
+ ".answer-input"
+ );
+
+ const button =
+ room.querySelector(
+ ".check-button"
+ );
+
+ const answerEntry =
+ room.querySelector(
+ ".answer-entry"
+ );
+
+ const answerIcon =
+ room.querySelector(
+ ".answer-icon"
+ );
+
+ const feedback =
+ room.querySelector(
+ ".feedback"
+ );
+
+ input.value = "";
+ input.disabled = false;
+ button.disabled = false;
+
+ answerEntry.classList.remove(
+ "correct",
+ "incorrect"
+ );
+
+ answerIcon.textContent = "";
+ feedback.textContent = "";
+
+ if (index === 0) {
+ room.classList.add(
+ "visible"
+ );
+ } else {
+ room.classList.remove(
+ "visible"
+ );
+ }
+ });
+
+ completionMessage.classList.remove(
+ "visible"
+ );
+
+ const firstRoom =
+ document.getElementById(
+ "room1"
+ );
+
+ const firstInput =
+ firstRoom.querySelector(
+ ".answer-input"
+ );
+
+ firstRoom.scrollIntoView({
+ behavior: "smooth",
+ block: "start"
+ });
+
+ setTimeout(() => {
+ firstInput.focus();
+ }, 500);
+ }
+ );
+ </script>
+
+</body>
+
+</html>

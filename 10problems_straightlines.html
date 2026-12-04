@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+ <meta charset="UTF-8">
+
+ <meta
+ name="viewport"
+ content="width=device-width, initial-scale=1"
+ >
+
+ <title>10 Problems: Gradient and y-Intercept</title>
+
+ <link
+ rel="icon"
+ type="image/x-icon"
+ href="/images/favicon.ico"
+ >
+
+ <link rel="stylesheet" href="style.css">
+
+ <!-- MathJax -->
+
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [["\\(", "\\)"]],
+ displayMath: [["\\[", "\\]"]]
+ }
+ };
+ </script>
+
+ <script
+ defer
+ src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+ ></script>
+
+ <style>
+ * {
+ box-sizing: border-box;
+ }
+
+ html {
+ scroll-behavior: smooth;
+ }
+
+ body {
+ max-width: 850px;
+ margin: 40px auto;
+ padding: 20px;
+ font-family: Arial, sans-serif;
+ color: #222222;
+ background-color: #f7f7f7;
+ }
+
+ h1 {
+ margin-bottom: 10px;
+ color: #234b7c;
+ text-align: center;
+ }
+
+ .instructions {
+ margin-bottom: 20px;
+ color: #444444;
+ line-height: 1.6;
+ text-align: center;
+ }
+
+ .game-controls {
+ display: flex;
+ justify-content: center;
+ margin-bottom: 30px;
+ }
+
+ .reset-button {
+ padding: 10px 18px;
+ border: 2px solid #707070;
+ border-radius: 6px;
+ color: #333333;
+ background-color: #ffffff;
+ font-size: 1rem;
+ cursor: pointer;
+ }
+
+ .reset-button:hover {
+ color: #ffffff;
+ background-color: #555555;
+ }
+
+ .reset-button:focus {
+ outline: 3px solid #b9d2ed;
+ outline-offset: 2px;
+ }
+
+ .room {
+ display: none;
+ margin-bottom: 25px;
+ padding: 25px;
+ border: 2px solid #3568a8;
+ border-radius: 10px;
+ background-color: #eef5ff;
+ }
+
+ .room.visible {
+ display: block;
+ }
+
+ .room h2 {
+ margin-top: 0;
+ color: #234b7c;
+ }
+
+ .question {
+ margin-bottom: 14px;
+ font-size: 1.1rem;
+ line-height: 1.7;
+ }
+
+ .equation {
+ margin: 18px 0;
+ padding: 14px;
+ border-left: 5px solid #3568a8;
+ border-radius: 5px;
+ background-color: #ffffff;
+ font-size: 1.25rem;
+ line-height: 1.8;
+ text-align: center;
+ }
+
+ .answer-entry {
+ margin-top: 20px;
+ padding: 12px;
+ border: 2px solid transparent;
+ border-radius: 8px;
+ background-color: #ffffff;
+ }
+
+ .answer-row {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ margin-bottom: 12px;
+ padding: 8px;
+ border: 2px solid transparent;
+ border-radius: 7px;
+ transition:
+ background-color 0.2s,
+ border-color 0.2s;
+ }
+
+ .answer-row:last-of-type {
+ margin-bottom: 0;
+ }
+
+ .answer-row.correct {
+ border-color: #71aa79;
+ background-color: #dff3e3;
+ }
+
+ .answer-row.incorrect {
+ border-color: #d27b7b;
+ background-color: #f8dddd;
+ }
+
+ .answer-label {
+ flex: 0 0 180px;
+ font-weight: bold;
+ }
+
+ .answer-input {
+ flex: 1;
+ min-width: 0;
+ padding: 10px;
+ border: 1px solid #999999;
+ border-radius: 5px;
+ color: #222222;
+ background-color: #ffffff;
+ font-size: 1rem;
+ }
+
+ .answer-input:focus {
+ border-color: #3568a8;
+ outline: 3px solid #b9d2ed;
+ outline-offset: 1px;
+ }
+
+ .answer-input:disabled {
+ color: #222222;
+ background-color: #ffffff;
+ opacity: 1;
+ }
+
+ .part-icon {
+ min-width: 30px;
+ font-size: 1.7rem;
+ font-weight: bold;
+ line-height: 1;
+ text-align: center;
+ }
+
+ .answer-row.correct .part-icon {
+ color: #287a37;
+ }
+
+ .answer-row.incorrect .part-icon {
+ color: #ad3030;
+ }
+
+ .button-row {
+ display: flex;
+ align-items: center;
+ justify-content: flex-end;
+ gap: 10px;
+ margin-top: 14px;
+ }
+
+ .check-button {
+ padding: 10px 18px;
+ border: none;
+ border-radius: 5px;
+ color: #ffffff;
+ background-color: #3568a8;
+ font-size: 1rem;
+ cursor: pointer;
+ }
+
+ .check-button:hover:not(:disabled) {
+ background-color: #244e80;
+ }
+
+ .check-button:focus {
+ outline: 3px solid #b9d2ed;
+ outline-offset: 2px;
+ }
+
+ .check-button:disabled {
+ background-color: #7b9abb;
+ cursor: default;
+ }
+
+ .feedback {
+ min-height: 24px;
+ margin: 10px 0 0;
+ font-weight: bold;
+ text-align: right;
+ }
+
+ .feedback.correct {
+ color: #287a37;
+ }
+
+ .feedback.incorrect {
+ color: #ad3030;
+ }
+
+ .final-room {
+ border-color: #b38b22;
+ background-color: #fff4c9;
+ }
+
+ .final-room h2 {
+ color: #795d12;
+ text-align: center;
+ }
+
+ .completion-message {
+ display: none;
+ margin-top: 20px;
+ padding: 25px;
+ border: 2px solid #71aa79;
+ border-radius: 10px;
+ color: #287a37;
+ background-color: #dff3e3;
+ font-size: 1.4rem;
+ font-weight: bold;
+ text-align: center;
+ }
+
+ .completion-message.visible {
+ display: block;
+ }
+
+ @media (max-width: 600px) {
+ body {
+ margin: 10px auto;
+ padding: 12px;
+ }
+
+ .room {
+ padding: 18px;
+ }
+
+ .answer-row {
+ flex-wrap: wrap;
+ }
+
+ .answer-label {
+ flex-basis: calc(100% - 40px);
+ }
+
+ .answer-input {
+ flex-basis: calc(100% - 40px);
+ }
+
+ .button-row {
+ justify-content: stretch;
+ }
+
+ .check-button {
+ flex: 1;
+ }
+
+ .feedback {
+ text-align: center;
+ }
+ }
+ </style>
+
+ <!-- Privacy-friendly analytics by Plausible -->
+
+ <script
+ async
+ src="https://plausible.io/js/pa-2VhzmnRfGrq9wRgciW3VF.js"
+ ></script>
+
+ <script>
+ window.plausible =
+ window.plausible ||
+ function () {
+ (plausible.q = plausible.q || []).push(arguments);
+ };
+
+ plausible.init =
+ plausible.init ||
+ function (options) {
+ plausible.o = options || {};
+ };
+
+ plausible.init();
+ </script>
+</head>
+
+<body>
+
+ <h1>10 Problems: Gradient and \(y\)-Intercept</h1>
+
+ <p class="instructions">
+ For each straight-line equation, state the gradient and
+ the coordinates of the \(y\)-intercept.<br>
+ </p>
+
+ <div class="game-controls">
+ <button
+ type="button"
+ class="reset-button"
+ id="resetButton"
+ >
+ Reset problems
+ </button>
+ </div>
+
+ <!-- ROOM 1 -->
+
+ <div
+ class="room visible"
+ id="room1"
+ data-gradient="4"
+ data-intercept="-7"
+ data-next-room="room2"
+ >
+ <h2>Problem 1</h2>
+
+ <p class="question">
+ State the gradient and the coordinates of the
+ \(y\)-intercept of the straight line with equation
+ </p>
+
+ <div class="equation">
+ \[
+ y=4x-7
+ \]
+ </div>
+
+ <div class="answer-entry">
+
+ <div class="answer-row gradient-row">
+ <label
+ class="answer-label"
+ for="gradient1"
+ >
+ Gradient:
+ </label>
+
+ <input
+ type="text"
+ class="answer-input gradient-input"
+ id="gradient1"
+ placeholder="Enter the gradient"
+ inputmode="text"
+ autocomplete="off"
+ >
+
+ <span
+ class="part-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="answer-row intercept-row">
+ <label
+ class="answer-label"
+ for="intercept1"
+ >
+ \(y\)-intercept:
+ </label>
+
+ <input
+ type="text"
+ class="answer-input intercept-input"
+ id="intercept1"
+ placeholder="Enter coordinates, for example (0, 3)"
+ inputmode="text"
+ autocomplete="off"
+ >
+
+ <span
+ class="part-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="button-row">
+ <button type="button" class="check-button">
+ Check
+ </button>
+ </div>
+
+ <p
+ class="feedback"
+ aria-live="polite"
+ ></p>
+
+ </div>
+ </div>
+
+ <!-- ROOM 2 -->
+
+ <div
+ class="room"
+ id="room2"
+ data-gradient="-2"
+ data-intercept="5"
+ data-next-room="room3"
+ >
+ <h2>Problem 2</h2>
+
+ <p class="question">
+ State the gradient and the coordinates of the
+ \(y\)-intercept of the straight line with equation
+ </p>
+
+ <div class="equation">
+ \[
+ y=-2x+5
+ \]
+ </div>
+
+ <div class="answer-entry">
+
+ <div class="answer-row gradient-row">
+ <label
+ class="answer-label"
+ for="gradient2"
+ >
+ Gradient:
+ </label>
+
+ <input
+ type="text"
+ class="answer-input gradient-input"
+ id="gradient2"
+ placeholder="Enter the gradient"
+ inputmode="text"
+ autocomplete="off"
+ >
+
+ <span
+ class="part-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="answer-row intercept-row">
+ <label
+ class="answer-label"
+ for="intercept2"
+ >
+ \(y\)-intercept:
+ </label>
+
+ <input
+ type="text"
+ class="answer-input intercept-input"
+ id="intercept2"
+ placeholder="Enter coordinates, for example (0, 3)"
+ inputmode="text"
+ autocomplete="off"
+ >
+
+ <span
+ class="part-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="button-row">
+ <button type="button" class="check-button">
+ Check
+ </button>
+ </div>
+
+ <p
+ class="feedback"
+ aria-live="polite"
+ ></p>
+
+ </div>
+ </div>
+
+ <!-- ROOM 3 -->
+
+ <div
+ class="room"
+ id="room3"
+ data-gradient="6"
+ data-intercept="1"
+ data-next-room="room4"
+ >
+ <h2>Problem 3</h2>
+
+ <p class="question">
+ State the gradient and the coordinates of the
+ \(y\)-intercept of the straight line with equation
+ </p>
+
+ <div class="equation">
+ \[
+ y=6x+1
+ \]
+ </div>
+
+ <div class="answer-entry">
+
+ <div class="answer-row gradient-row">
+ <label
+ class="answer-label"
+ for="gradient3"
+ >
+ Gradient:
+ </label>
+
+ <input
+ type="text"
+ class="answer-input gradient-input"
+ id="gradient3"
+ placeholder="Enter the gradient"
+ inputmode="text"
+ autocomplete="off"
+ >
+
+ <span
+ class="part-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="answer-row intercept-row">
+ <label
+ class="answer-label"
+ for="intercept3"
+ >
+ \(y\)-intercept:
+ </label>
+
+ <input
+ type="text"
+ class="answer-input intercept-input"
+ id="intercept3"
+ placeholder="Enter coordinates, for example (0, 3)"
+ inputmode="text"
+ autocomplete="off"
+ >
+
+ <span
+ class="part-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="button-row">
+ <button type="button" class="check-button">
+ Check
+ </button>
+ </div>
+
+ <p
+ class="feedback"
+ aria-live="polite"
+ ></p>
+
+ </div>
+ </div>
+
+ <!-- ROOM 4 -->
+
+ <div
+ class="room"
+ id="room4"
+ data-gradient="-3"
+ data-intercept="8"
+ data-next-room="room5"
+ >
+ <h2>Problem 4</h2>
+
+ <p class="question">
+ State the gradient and the coordinates of the
+ \(y\)-intercept of the straight line with equation
+ </p>
+
+ <div class="equation">
+ \[
+ 3x+y-8=0
+ \]
+ </div>
+
+ <div class="answer-entry">
+
+ <div class="answer-row gradient-row">
+ <label
+ class="answer-label"
+ for="gradient4"
+ >
+ Gradient:
+ </label>
+
+ <input
+ type="text"
+ class="answer-input gradient-input"
+ id="gradient4"
+ placeholder="Enter the gradient"
+ inputmode="text"
+ autocomplete="off"
+ >
+
+ <span
+ class="part-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="answer-row intercept-row">
+ <label
+ class="answer-label"
+ for="intercept4"
+ >
+ \(y\)-intercept:
+ </label>
+
+ <input
+ type="text"
+ class="answer-input intercept-input"
+ id="intercept4"
+ placeholder="Enter coordinates, for example (0, 3)"
+ inputmode="text"
+ autocomplete="off"
+ >
+
+ <span
+ class="part-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="button-row">
+ <button type="button" class="check-button">
+ Check
+ </button>
+ </div>
+
+ <p
+ class="feedback"
+ aria-live="polite"
+ ></p>
+
+ </div>
+ </div>
+
+ <!-- ROOM 5 -->
+
+ <div
+ class="room"
+ id="room5"
+ data-gradient="4"
+ data-intercept="-6"
+ data-next-room="room6"
+ >
+ <h2>Problem 5</h2>
+
+ <p class="question">
+ State the gradient and the coordinates of the
+ \(y\)-intercept of the straight line with equation
+ </p>
+
+ <div class="equation">
+ \[
+ -4x+y+6=0
+ \]
+ </div>
+
+ <div class="answer-entry">
+
+ <div class="answer-row gradient-row">
+ <label
+ class="answer-label"
+ for="gradient5"
+ >
+ Gradient:
+ </label>
+
+ <input
+ type="text"
+ class="answer-input gradient-input"
+ id="gradient5"
+ placeholder="Enter the gradient"
+ inputmode="text"
+ autocomplete="off"
+ >
+
+ <span
+ class="part-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="answer-row intercept-row">
+ <label
+ class="answer-label"
+ for="intercept5"
+ >
+ \(y\)-intercept:
+ </label>
+
+ <input
+ type="text"
+ class="answer-input intercept-input"
+ id="intercept5"
+ placeholder="Enter coordinates, for example (0, 3)"
+ inputmode="text"
+ autocomplete="off"
+ >
+
+ <span
+ class="part-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="button-row">
+ <button type="button" class="check-button">
+ Check
+ </button>
+ </div>
+
+ <p
+ class="feedback"
+ aria-live="polite"
+ ></p>
+
+ </div>
+ </div>
+
+ <!-- ROOM 6 -->
+
+ <div
+ class="room"
+ id="room6"
+ data-gradient="-5"
+ data-intercept="12"
+ data-next-room="room7"
+ >
+ <h2>Problem 6</h2>
+
+ <p class="question">
+ State the gradient and the coordinates of the
+ \(y\)-intercept of the straight line with equation
+ </p>
+
+ <div class="equation">
+ \[
+ 5x+y-12=0
+ \]
+ </div>
+
+ <div class="answer-entry">
+
+ <div class="answer-row gradient-row">
+ <label
+ class="answer-label"
+ for="gradient6"
+ >
+ Gradient:
+ </label>
+
+ <input
+ type="text"
+ class="answer-input gradient-input"
+ id="gradient6"
+ placeholder="Enter the gradient"
+ inputmode="text"
+ autocomplete="off"
+ >
+
+ <span
+ class="part-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="answer-row intercept-row">
+ <label
+ class="answer-label"
+ for="intercept6"
+ >
+ \(y\)-intercept:
+ </label>
+
+ <input
+ type="text"
+ class="answer-input intercept-input"
+ id="intercept6"
+ placeholder="Enter coordinates, for example (0, 3)"
+ inputmode="text"
+ autocomplete="off"
+ >
+
+ <span
+ class="part-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="button-row">
+ <button type="button" class="check-button">
+ Check
+ </button>
+ </div>
+
+ <p
+ class="feedback"
+ aria-live="polite"
+ ></p>
+
+ </div>
+ </div>
+
+ <!-- ROOM 7 -->
+
+ <div
+ class="room"
+ id="room7"
+ data-gradient="-1"
+ data-intercept="-5"
+ data-next-room="room8"
+ >
+ <h2>Problem 7</h2>
+
+ <p class="question">
+ State the gradient and the coordinates of the
+ \(y\)-intercept of the straight line with equation
+ </p>
+
+ <div class="equation">
+ \[
+ 2x+2y+10=0
+ \]
+ </div>
+
+ <div class="answer-entry">
+
+ <div class="answer-row gradient-row">
+ <label
+ class="answer-label"
+ for="gradient7"
+ >
+ Gradient:
+ </label>
+
+ <input
+ type="text"
+ class="answer-input gradient-input"
+ id="gradient7"
+ placeholder="Enter the gradient"
+ inputmode="text"
+ autocomplete="off"
+ >
+
+ <span
+ class="part-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="answer-row intercept-row">
+ <label
+ class="answer-label"
+ for="intercept7"
+ >
+ \(y\)-intercept:
+ </label>
+
+ <input
+ type="text"
+ class="answer-input intercept-input"
+ id="intercept7"
+ placeholder="Enter coordinates, for example (0, 3)"
+ inputmode="text"
+ autocomplete="off"
+ >
+
+ <span
+ class="part-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="button-row">
+ <button type="button" class="check-button">
+ Check
+ </button>
+ </div>
+
+ <p
+ class="feedback"
+ aria-live="polite"
+ ></p>
+
+ </div>
+ </div>
+
+ <!-- ROOM 8 -->
+
+ <div
+ class="room"
+ id="room8"
+ data-gradient="3"
+ data-intercept="4"
+ data-next-room="room9"
+ >
+ <h2>Problem 8</h2>
+
+ <p class="question">
+ State the gradient and the coordinates of the
+ \(y\)-intercept of the straight line with equation
+ </p>
+
+ <div class="equation">
+ \[
+ -6x+2y-8=0
+ \]
+ </div>
+
+ <div class="answer-entry">
+
+ <div class="answer-row gradient-row">
+ <label
+ class="answer-label"
+ for="gradient8"
+ >
+ Gradient:
+ </label>
+
+ <input
+ type="text"
+ class="answer-input gradient-input"
+ id="gradient8"
+ placeholder="Enter the gradient"
+ inputmode="text"
+ autocomplete="off"
+ >
+
+ <span
+ class="part-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="answer-row intercept-row">
+ <label
+ class="answer-label"
+ for="intercept8"
+ >
+ \(y\)-intercept:
+ </label>
+
+ <input
+ type="text"
+ class="answer-input intercept-input"
+ id="intercept8"
+ placeholder="Enter coordinates, for example (0, 3)"
+ inputmode="text"
+ autocomplete="off"
+ >
+
+ <span
+ class="part-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="button-row">
+ <button type="button" class="check-button">
+ Check
+ </button>
+ </div>
+
+ <p
+ class="feedback"
+ aria-live="polite"
+ ></p>
+
+ </div>
+ </div>
+
+ <!-- ROOM 9 -->
+
+ <div
+ class="room"
+ id="room9"
+ data-gradient="-2/3"
+ data-intercept="5"
+ data-next-room="room10"
+ >
+ <h2>Problem 9</h2>
+
+ <p class="question">
+ State the gradient and the coordinates of the
+ \(y\)-intercept of the straight line with equation
+ </p>
+
+ <div class="equation">
+ \[
+ 2x+3y-15=0
+ \]
+ </div>
+
+ <div class="answer-entry">
+
+ <div class="answer-row gradient-row">
+ <label
+ class="answer-label"
+ for="gradient9"
+ >
+ Gradient:
+ </label>
+
+ <input
+ type="text"
+ class="answer-input gradient-input"
+ id="gradient9"
+ placeholder="Enter the gradient as a fraction"
+ inputmode="text"
+ autocomplete="off"
+ >
+
+ <span
+ class="part-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="answer-row intercept-row">
+ <label
+ class="answer-label"
+ for="intercept9"
+ >
+ \(y\)-intercept:
+ </label>
+
+ <input
+ type="text"
+ class="answer-input intercept-input"
+ id="intercept9"
+ placeholder="Enter coordinates, for example (0, 3)"
+ inputmode="text"
+ autocomplete="off"
+ >
+
+ <span
+ class="part-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="button-row">
+ <button type="button" class="check-button">
+ Check
+ </button>
+ </div>
+
+ <p
+ class="feedback"
+ aria-live="polite"
+ ></p>
+
+ </div>
+ </div>
+
+ <!-- FINAL ROOM -->
+
+ <div
+ class="room final-room"
+ id="room10"
+ data-gradient="4/5"
+ data-intercept="4"
+ data-completion="complete"
+ >
+ <h2>Final Problem</h2>
+
+ <p class="question">
+ State the gradient and the coordinates of the
+ \(y\)-intercept of the straight line with equation
+ </p>
+
+ <div class="equation">
+ \[
+ 4x-5y+20=0
+ \]
+ </div>
+
+ <div class="answer-entry">
+
+ <div class="answer-row gradient-row">
+ <label
+ class="answer-label"
+ for="gradient10"
+ >
+ Gradient:
+ </label>
+
+ <input
+ type="text"
+ class="answer-input gradient-input"
+ id="gradient10"
+ placeholder="Enter the gradient as a fraction"
+ inputmode="text"
+ autocomplete="off"
+ >
+
+ <span
+ class="part-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="answer-row intercept-row">
+ <label
+ class="answer-label"
+ for="intercept10"
+ >
+ \(y\)-intercept:
+ </label>
+
+ <input
+ type="text"
+ class="answer-input intercept-input"
+ id="intercept10"
+ placeholder="Enter coordinates, for example (0, 3)"
+ inputmode="text"
+ autocomplete="off"
+ >
+
+ <span
+ class="part-icon"
+ aria-hidden="true"
+ ></span>
+ </div>
+
+ <div class="button-row">
+ <button type="button" class="check-button">
+ Check
+ </button>
+ </div>
+
+ <p
+ class="feedback"
+ aria-live="polite"
+ ></p>
+
+ </div>
+
+ <div
+ class="completion-message"
+ id="completionMessage"
+ aria-live="polite"
+ >
+ ✓ Congratulations! You have completed all ten problems.
+ </div>
+ </div>
+
+ <!-- Game script -->
+
+ <script>
+ const rooms =
+ document.querySelectorAll(
+ ".room[data-gradient]"
+ );
+
+ const resetButton =
+ document.getElementById("resetButton");
+
+ const completionMessage =
+ document.getElementById(
+ "completionMessage"
+ );
+
+ /*
+ Convert an integer, decimal or fraction into a number.
+
+ Accepted examples include:
+ 4
+ -3
+ 0.8
+ -2/3
+ */
+
+ function parseNumberOrFraction(value) {
+ const cleanedValue = value
+ .trim()
+ .replace(/\s+/g, "")
+ .replace(/−/g, "-");
+
+ if (cleanedValue === "") {
+ return NaN;
+ }
+
+ if (cleanedValue.includes("/")) {
+ const fractionParts =
+ cleanedValue.split("/");
+
+ if (fractionParts.length !== 2) {
+ return NaN;
+ }
+
+ const numerator =
+ Number(fractionParts[0]);
+
+ const denominator =
+ Number(fractionParts[1]);
+
+ if (
+ !Number.isFinite(numerator) ||
+ !Number.isFinite(denominator) ||
+ denominator === 0
+ ) {
+ return NaN;
+ }
+
+ return numerator / denominator;
+ }
+
+ return Number(cleanedValue);
+ }
+
+ /*
+ Read coordinates entered in the form (0,c).
+
+ Spaces are ignored, so entries such as
+ (0, 5) and ( 0 , 5 ) are both accepted.
+ */
+
+ function parseYIntercept(value) {
+ const cleanedValue = value
+ .trim()
+ .replace(/\s+/g, "")
+ .replace(/−/g, "-");
+
+ const coordinateMatch =
+ cleanedValue.match(
+ /^\(0,([+-]?\d+)\)$/
+ );
+
+ if (!coordinateMatch) {
+ return NaN;
+ }
+
+ return Number(coordinateMatch[1]);
+ }
+
+ function revealNextRoom(room) {
+ const nextRoomId =
+ room.dataset.nextRoom;
+
+ if (!nextRoomId) {
+ return;
+ }
+
+ const nextRoom =
+ document.getElementById(nextRoomId);
+
+ if (!nextRoom) {
+ return;
+ }
+
+ nextRoom.classList.add("visible");
+
+ if (
+ window.MathJax &&
+ MathJax.typesetPromise
+ ) {
+ MathJax.typesetPromise([nextRoom]);
+ }
+
+ nextRoom.scrollIntoView({
+ behavior: "smooth",
+ block: "center"
+ });
+
+ const nextInput =
+ nextRoom.querySelector(
+ ".gradient-input"
+ );
+
+ if (nextInput) {
+ setTimeout(() => {
+ nextInput.focus();
+ }, 500);
+ }
+ }
+
+ function completeGame() {
+ completionMessage.classList.add(
+ "visible"
+ );
+
+ completionMessage.scrollIntoView({
+ behavior: "smooth",
+ block: "center"
+ });
+ }
+
+ function setPartState(
+ row,
+ icon,
+ isCorrect
+ ) {
+ row.classList.remove(
+ "correct",
+ "incorrect"
+ );
+
+ if (isCorrect) {
+ row.classList.add("correct");
+ icon.textContent = "✓";
+ } else {
+ row.classList.add("incorrect");
+ icon.textContent = "✕";
+ }
+ }
+
+ function clearPartState(row, icon) {
+ row.classList.remove(
+ "correct",
+ "incorrect"
+ );
+
+ icon.textContent = "";
+ }
+
+ rooms.forEach(room => {
+ const gradientInput =
+ room.querySelector(
+ ".gradient-input"
+ );
+
+ const interceptInput =
+ room.querySelector(
+ ".intercept-input"
+ );
+
+ const gradientRow =
+ room.querySelector(
+ ".gradient-row"
+ );
+
+ const interceptRow =
+ room.querySelector(
+ ".intercept-row"
+ );
+
+ const gradientIcon =
+ gradientRow.querySelector(
+ ".part-icon"
+ );
+
+ const interceptIcon =
+ interceptRow.querySelector(
+ ".part-icon"
+ );
+
+ const button =
+ room.querySelector(
+ ".check-button"
+ );
+
+ const feedback =
+ room.querySelector(
+ ".feedback"
+ );
+
+ function checkAnswer() {
+ const enteredGradient =
+ parseNumberOrFraction(
+ gradientInput.value
+ );
+
+ const correctGradient =
+ parseNumberOrFraction(
+ room.dataset.gradient
+ );
+
+ const enteredIntercept =
+ parseYIntercept(
+ interceptInput.value
+ );
+
+ const correctIntercept =
+ Number(
+ room.dataset.intercept
+ );
+
+ const tolerance = 0.000001;
+
+ const gradientCorrect =
+ Number.isFinite(enteredGradient) &&
+ Number.isFinite(correctGradient) &&
+ Math.abs(
+ enteredGradient - correctGradient
+ ) < tolerance;
+
+ const interceptCorrect =
+ Number.isFinite(enteredIntercept) &&
+ Number.isFinite(correctIntercept) &&
+ enteredIntercept === correctIntercept;
+
+ setPartState(
+ gradientRow,
+ gradientIcon,
+ gradientCorrect
+ );
+
+ setPartState(
+ interceptRow,
+ interceptIcon,
+ interceptCorrect
+ );
+
+ feedback.classList.remove(
+ "correct",
+ "incorrect"
+ );
+
+ if (
+ gradientCorrect &&
+ interceptCorrect
+ ) {
+ feedback.textContent =
+ "Both answers are correct.";
+
+ feedback.classList.add("correct");
+
+ gradientInput.disabled = true;
+ interceptInput.disabled = true;
+ button.disabled = true;
+
+ revealNextRoom(room);
+
+ if (
+ room.dataset.completion ===
+ "complete"
+ ) {
+ completeGame();
+ }
+ } else if (
+ gradientCorrect &&
+ !interceptCorrect
+ ) {
+ feedback.textContent =
+ "The gradient is correct. Check the coordinates of the y-intercept.";
+
+ feedback.classList.add("incorrect");
+
+ interceptInput.focus();
+ interceptInput.select();
+ } else if (
+ !gradientCorrect &&
+ interceptCorrect
+ ) {
+ feedback.textContent =
+ "The y-intercept is correct. Check the gradient.";
+
+ feedback.classList.add("incorrect");
+
+ gradientInput.focus();
+ gradientInput.select();
+ } else {
+ feedback.textContent =
+ "Check both answers.";
+
+ feedback.classList.add("incorrect");
+
+ gradientInput.focus();
+ gradientInput.select();
+ }
+ }
+
+ button.addEventListener(
+ "click",
+ checkAnswer
+ );
+
+ gradientInput.addEventListener(
+ "keydown",
+ event => {
+ if (event.key === "Enter") {
+ if (
+ interceptInput.value.trim() === ""
+ ) {
+ interceptInput.focus();
+ } else {
+ checkAnswer();
+ }
+ }
+ }
+ );
+
+ interceptInput.addEventListener(
+ "keydown",
+ event => {
+ if (event.key === "Enter") {
+ checkAnswer();
+ }
+ }
+ );
+
+ gradientInput.addEventListener(
+ "input",
+ () => {
+ if (!gradientInput.disabled) {
+ clearPartState(
+ gradientRow,
+ gradientIcon
+ );
+
+ feedback.textContent = "";
+ feedback.classList.remove(
+ "correct",
+ "incorrect"
+ );
+ }
+ }
+ );
+
+ interceptInput.addEventListener(
+ "input",
+ () => {
+ if (!interceptInput.disabled) {
+ clearPartState(
+ interceptRow,
+ interceptIcon
+ );
+
+ feedback.textContent = "";
+ feedback.classList.remove(
+ "correct",
+ "incorrect"
+ );
+ }
+ }
+ );
+ });
+
+ /*
+ Reset the activity.
+
+ This clears every answer, removes all ticks and crosses,
+ hides Problems 2 to 10, and returns to Problem 1.
+ */
+
+ resetButton.addEventListener(
+ "click",
+ () => {
+ rooms.forEach((room, index) => {
+ const inputs =
+ room.querySelectorAll(
+ ".answer-input"
+ );
+
+ const button =
+ room.querySelector(
+ ".check-button"
+ );
+
+ const answerRows =
+ room.querySelectorAll(
+ ".answer-row"
+ );
+
+ const partIcons =
+ room.querySelectorAll(
+ ".part-icon"
+ );
+
+ const feedback =
+ room.querySelector(
+ ".feedback"
+ );
+
+ inputs.forEach(input => {
+ input.value = "";
+ input.disabled = false;
+ });
+
+ button.disabled = false;
+
+ answerRows.forEach(row => {
+ row.classList.remove(
+ "correct",
+ "incorrect"
+ );
+ });
+
+ partIcons.forEach(icon => {
+ icon.textContent = "";
+ });
+
+ feedback.textContent = "";
+
+ feedback.classList.remove(
+ "correct",
+ "incorrect"
+ );
+
+ if (index === 0) {
+ room.classList.add("visible");
+ } else {
+ room.classList.remove("visible");
+ }
+ });
+
+ completionMessage.classList.remove(
+ "visible"
+ );
+
+ const firstRoom =
+ document.getElementById("room1");
+
+ const firstInput =
+ firstRoom.querySelector(
+ ".gradient-input"
+ );
+
+ firstRoom.scrollIntoView({
+ behavior: "smooth",
+ block: "start"
+ });
+
+ setTimeout(() => {
+ firstInput.focus();
+ }, 500);
+ }
+ );
+ </script>
+
+</body>
+
+</html>
