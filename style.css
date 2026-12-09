@@ -15,6 +15,10 @@
   --tab-text-colour: #feffff;
 }
 
+html {
+    scrollbar-gutter: stable;
+}
+
 /* Style the tab */
 .tab {
   overflow: hidden;
