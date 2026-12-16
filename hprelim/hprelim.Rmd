@@ -172,7 +172,7 @@ c) You can use $y=y$ as a first step to finding points of intersection.
 
 `r hide("Answer")`
 
-(a) $15$
+(a) $11$
 
 (b) 
 (i) $-1<a<1$, valid statement *(see solution)*.
@@ -270,7 +270,7 @@ c) You can use $y=y$ as a first step to finding points of intersection.
 
 `r hide("Answer")`
 
-(a) $a=0.88,b-30$
+(a) $a=0.88,b=30$
 
 (b) 250 squirrels
 
