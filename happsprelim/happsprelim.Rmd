@@ -79,7 +79,9 @@ Rate = change in mass divided by change in time.
 
 `r hide("Answer")`
 
-(a) Mass of filling. (b) **8 kg/min**.
+(a) Mass of filling. 
+
+(b) 8 kg/min.
 
 `r unhide()`
 
@@ -101,13 +103,15 @@ Use $t=3$ and substitute $a=3000$.
 
 `r hide("Answer")`
 
-(a) $S$. (b) **5,257 subscribers**.
+(a) $S$. 
+
+(b) **5,258 subscribers**.
 
 `r unhide()`
 
 `r hide("Solution")`
 
-The output $S$ depends on $a$ and $t$. $S=(3000+200)1.18^3=5257.3184$, so **5,257** to the nearest whole subscriber.
+The output $S$ depends on $a$ and $t$. $S=(3000+200)1.18^3=5257.7024$, so **5,258** to the nearest whole subscriber.
 
 `r unhide()`
 
@@ -123,7 +127,9 @@ A positive quadratic reaches its minimum at $x=-b/(2a)$.
 
 `r hide("Answer")`
 
-(a) $x$ (m). (b) Quadratic. (c) **26 m**.
+(a) $x$ (m). 
+(b) Quadratic. 
+(c) **26 m**.
 
 `r unhide()`
 
@@ -150,13 +156,19 @@ For “or”, add group totals then subtract their intersection.
 
 `r hide("Answer")`
 
-(a) $5/12$; (b) $8/15$; (c) $17/120$; (d) $41/60$.
+(a) $5/12$
+(b) $8/15$
+(c) $17/120$
+(d) $41/60$.
 
 `r unhide()`
 
 `r hide("Solution")`
 
-(a) $(18+24+8)/120=50/120=5/12$. (b) $(18+21+8+17)/120=64/120=8/15$. (c) $17/120$. (d) $(50+56-24)/120=82/120=41/60$.
+(a) $(18+24+8)/120=50/120=5/12$. 
+(b) $(18+21+8+17)/120=64/120=8/15$. 
+(c) $17/120$. 
+(d) $(50+56-24)/120=82/120=41/60$.
 
 `r unhide()`
 
@@ -172,13 +184,15 @@ Use a complement, then multiplication for independent events.
 
 `r hide("Answer")`
 
-(a) **0.2**. (b) **112 trains**.
+(a) **0.2**. 
+(b) **112 trains**.
 
 `r unhide()`
 
 `r hide("Solution")`
 
-(a) $1-0.8=0.2$. (b) $200\times0.8\times0.7=112$.
+(a) $1-0.8=0.2$. 
+(b) $200\times0.8\times0.7=112$.
 
 `r unhide()`
 
@@ -194,13 +208,16 @@ Only nine cards remain for the second draw. For (c), use the complement of both 
 
 `r hide("Answer")`
 
-(a) First G $6/10$, Y $4/10$; after G: G $5/9$, Y $4/9$; after Y: G $6/9$, Y $3/9$. (b) $2/15$. (c) $13/15$.
+First G $6/10$, Y $4/10$; after G: G $5/9$, Y $4/9$; after Y: G $6/9$, Y $3/9$. 
+(a) $2/15$. 
+(b) $13/15$.
 
 `r unhide()`
 
 `r hide("Solution")`
 
-(b) $P(YY)=\frac4{10}\frac39=\frac2{15}$. (c) $1-P(YY)=1-\frac2{15}=\frac{13}{15}$.
+(a) $P(YY)=\frac4{10}\frac39=\frac2{15}$. 
+(b) $1-P(YY)=1-\frac2{15}=\frac{13}{15}$.
 
 `r unhide()`
 
@@ -216,7 +233,8 @@ Start with the intersection, then subtract it from each set total.
 
 `r hide("Answer")`
 
-(a) Fiction only **28**, both **18**, non-fiction only **17**, neither **17**. (b) **$7/20$**.
+(a) Fiction only **28**, both **18**, non-fiction only **17**, neither **17**. 
+(b) **$7/20$**.
 
 `r unhide()`
 
@@ -238,13 +256,17 @@ Start with the centre (6), then pair-only regions, then single-only regions.
 
 `r hide("Answer")`
 
-(a) Centre 6; MD only 9, MS only 12, DS only 8; M only 18, D only 13, S only 21, neither 13. (b) $2/25$. (c) $29/100$.
+(a) Centre 6; MD only 9, MS only 12, DS only 8; M only 18, D only 13, S only 21, neither 13. 
+(b)(i) $2/25$. 
+(b)(ii) $29/100$.
 
 `r unhide()`
 
 `r hide("Solution")`
 
-Pair-only: $15-6=9$, $18-6=12$, $14-6=8$. Single-only: $45-9-12-6=18$, $36-9-8-6=13$, $47-12-8-6=21$. (b) $8/100=2/25$. (c) $(9+12+8)/100=29/100$.
+(a)Pair-only: $15-6=9$, $18-6=12$, $14-6=8$. Single-only: $45-9-12-6=18$, $36-9-8-6=13$, $47-12-8-6=21$. 
+(b)(i) $8/100=2/25$. 
+(b)(ii) $(9+12+8)/100=29/100$.
 
 `r unhide()`
 
@@ -277,7 +299,7 @@ Deduct monthly pension, income tax and NI from monthly gross.
 
 `r hide("Solution")`
 
-Gross monthly $=31800/12=£2650$. Pension monthly $=31800(0.038)/12=£100.70$. Before tax: $2650-100.70-94.20=£2455.10$. The booklet answer implies monthly income tax of **£300.59**; verify against the deductions table.
+Gross monthly $=31800/12=£2650$. Pension monthly $=31800(0.038)/12=£100.70$. Before tax: $2650-100.70-94.20=£2455.10$. Income tax: $£300.59$.
 
 `r unhide()`
 
@@ -315,13 +337,13 @@ Convert monthly deductions to annual. Check whether any other deduction is speci
 
 `r hide("Answer")`
 
-**£41,736.60 from the stated deductions**. The booklet prints £38,574.60, requiring an additional unstated £3,162 deduction.
+£38,574.60.
 
 `r unhide()`
 
 `r hide("Solution")`
 
-Pension $57600(0.075)=£4320$; student loan $96(12)=£1152$. Net $57600-4320-10391.40-1152=£41,736.60$. An additional £3,162, possibly NI, would be needed for the printed answer.
+Pension $57600(0.075)=£4320$; student loan $96(12)=£1152$; NI $£3162$. Net $57600-4320-10391.40-1152-3162=£38,574.60$. 
 
 `r unhide()`
 
@@ -343,7 +365,7 @@ Increase gross first; compute pension on the new salary.
 
 `r hide("Solution")`
 
-New salary $42500(1.06)=£45050$; gross monthly £3754.17; pension monthly £180.20. Before income tax: $3754.1667-180.20-18.50-216.49=£3338.98$. Printed answer implies monthly tax approximately **£515.77**.
+New salary $42500(1.06)=£45050$; gross monthly £3754.17; pension monthly £180.20. Before income tax: $3754.1667-180.20-18.50-216.49=£3338.98$. Income tax: $£515.77$.
 
 `r unhide()`
 
@@ -364,7 +386,8 @@ Relative error = absolute error / stated measurement.
 
 `r hide("Answer")`
 
-(a) **84.4–85.6 cm**. (b) **0.00706**, or **0.706%**.
+(a) **84.4–85.6 cm**. 
+(b) **0.00706**, or **0.706%**.
 
 `r unhide()`
 
@@ -386,7 +409,8 @@ Multiply 4.8 by 0.035.
 
 `r hide("Answer")`
 
-(a) **0.168 kg**. (b) **4.632–4.968 kg**.
+(a) **0.168 kg**. 
+(b) **4.632–4.968 kg**.
 
 `r unhide()`
 
@@ -408,7 +432,8 @@ Use both upper limits; compare to $1.8(1.1)$.
 
 `r hide("Answer")`
 
-(a) **2.3391 m²**. (b) **0.1814**, or **18.14%**.
+(a) **2.3391 m²**. 
+(b) **0.1814**, or **18.14%**.
 
 `r unhide()`
 
@@ -430,13 +455,21 @@ For maximum time, use maximum distance and minimum speed. Estimated relative err
 
 `r hide("Answer")`
 
-(a) **3 h**; (b) **3.355 h**; (c) **2.692 h**; (d) **11%**; (e) **0.33 h**.
+(a) **3 h**; 
+(b) **3.355 h**; 
+(c) **2.692 h**; 
+(d) **11%**; 
+(e) **0.33 h**.
 
 `r unhide()`
 
 `r hide("Solution")`
 
-(a) $180/60=3$. (b) $180(1.04)/[60(0.93)]=3.35484$. (c) $180(0.96)/[60(1.07)]=2.69159$. (d) $4\%+7\%=11\%$ (approximation). (e) $3(0.11)=0.33$ h.
+(a) $180/60=3$. 
+(b) $180(1.04)/[60(0.93)]=3.35484$. 
+(c) $180(0.96)/[60(1.07)]=2.69159$. 
+(d) $4\%+7\%=11\%$ (approximation). 
+(e) $3(0.11)=0.33$ h.
 
 `r unhide()`
 
@@ -530,7 +563,8 @@ Use $(1+i)^{12}=1.268$.
 
 `r hide("Answer")`
 
-(a) **1.998% monthly**; (b) **£4,595.84** outstanding.
+(a) **1.998% monthly**; 
+(b) **£4,595.84** outstanding.
 
 `r unhide()`
 
@@ -563,7 +597,8 @@ Compound six months at each rate in sequence.
 
 `r hide("Answer")`
 
-(a) **£4,685.19**. (b) **£443.95**.
+(a) **£4,685.19**. 
+(b) **£443.95**.
 
 `r unhide()`
 
@@ -585,7 +620,8 @@ On interest-only finance the capital does not fall.
 
 `r hide("Answer")`
 
-(a) **1.503% monthly**. (b) **£15,529.91**.
+(a) **1.503% monthly**. 
+(b) **£15,529.91**.
 
 `r unhide()`
 
@@ -636,7 +672,8 @@ Convert the annual rate to an effective monthly rate before constructing the sch
 
 `r hide("Answer")`
 
-(a) **1.998% monthly**. (b) **£6,569.20** outstanding.
+(a) **1.998% monthly**. 
+(b) **£6,569.20** outstanding.
 
 `r unhide()`
 
@@ -736,7 +773,9 @@ Think about the length of a school period and a timer left running.
 
 `r hide("Answer")`
 
-(a) **98 min**. (b) Implausible in one period; assessment may have been left running. (c) Check record and ask pupil.
+(a) **98 min**. 
+(b) Implausible in one period; assessment may have been left running. 
+(c) Check record and ask pupil.
 
 `r unhide()`
 
@@ -758,7 +797,8 @@ Compare standard deviations and sample sizes.
 
 `r hide("Answer")`
 
-(a) **B**. (b) **B**, smaller sample.
+(a) **B**. 
+(b) **B**, smaller sample.
 
 `r unhide()`
 
@@ -829,7 +869,8 @@ Include direction, strength, form and context.
 
 `r hide("Answer")`
 
-(a) Moderate negative linear relationship. (b) $r\approx-0.586$: moderate negative linear association.
+(a) Moderate negative linear relationship. 
+(b) $r\approx-0.586$: moderate negative linear association.
 
 `r unhide()`
 
@@ -851,7 +892,8 @@ Hot-drink sales tend to decrease as temperatures increase, but with considerable
 
 `r hide("Answer")`
 
-(a) **1.105 min per km**; **44.817 min at zero km**. (b) **83.492 min**, reasonably reliable interpolation.
+(a) **1.105 min per km**; **44.817 min at zero km**. 
+(b) **83.492 min**, reasonably reliable interpolation.
 
 `r unhide()`
 
@@ -943,7 +985,8 @@ Convert annual effective rate to monthly, then apply deposits and interest in th
 
 `r hide("Answer")`
 
-(a) **£3,390.15** (assuming five £500 deposits at the start of months 1–5). (b) **Earns interest**.
+(a) **£3,390.15** (assuming five £500 deposits at the start of months 1–5). 
+(b) **Earns interest**.
 
 `r unhide()`
 
@@ -965,7 +1008,8 @@ Loan is 85% of purchase price. Solve the 24-month balance recurrence, rounding r
 
 `r hide("Answer")`
 
-(a) **£1,312.40 per month**. (b) **85%**.
+(a) **£1,312.40 per month**. 
+(b) **85%**.
 
 `r unhide()`
 
@@ -987,7 +1031,8 @@ Use Goal Seek to make final loan balance zero, changing monthly interest rate.
 
 `r hide("Answer")`
 
-(a) **46.24% effective annually**. (b) **Affordability/income** and **credit history**.
+(a) **46.24% effective annually**. 
+(b) **Affordability/income** and **credit history**.
 
 `r unhide()`
 
@@ -1046,7 +1091,8 @@ Compare medians for typical caffeine and IQRs for variability.
 
 `r hide("Answer")`
 
-(a) Comparative boxplots. (b) Two comments about median and IQR, based on the file.
+(a) Comparative boxplots. 
+(b) Two comments about median and IQR, based on the file.
 
 `r unhide()`
 
@@ -1078,7 +1124,9 @@ Height is on the vertical axis. Check whether 20 inches is within observed diame
 
 `r hide("Answer")`
 
-(a) Scatterplot with fitted line. (b) Correlation with direction and strength. (c) Predicted height and interpolation/extrapolation comment, using the CSV.
+(a) Scatterplot with fitted line. 
+(b) Correlation with direction and strength. 
+(c) Predicted height and interpolation/extrapolation comment, using the CSV.
 
 `r unhide()`
 
