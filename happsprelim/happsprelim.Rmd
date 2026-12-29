@@ -1,0 +1,1103 @@
+---
+title: "Higher Apps Prelim Topic Revision - Web Version"
+output: webexercises::webexercises_default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo=FALSE)
+library(webexercises)
+```
+
+Work through each question before opening the **Hint**, **Answer** or **Solution**. The questions follow the Higher Apps prelim booklet.
+
+
+`r hide("Data Booklet")`
+
+Open the [data booklet here](https://www.sqa.org.uk/sqa/files_ccc/X844-76-11_NH_Applications-of-Mathematics_Data-booklet_2026.pdf).
+
+`r unhide()`
+
+
+
+---
+
+## 1 Mathematical Models
+
+### Question 1
+
+![](question_images/Q01.png)
+
+`r hide("Hint")`
+
+Estimate the proportion celebrating, pies per person and price per pie.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+One valid estimate: **£117,000**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Assume 60% celebrate, each buys three pies, and each pie costs £0.50. Spending $=130000\times0.6\times3\times0.50=\text{£117,000}$. Other reasonable estimates with stated assumptions are acceptable.
+
+`r unhide()`
+
+### Question 2
+
+![](question_images/Q02.png)
+
+`r hide("Hint")`
+
+Look for annual growth, a sudden annual fall and a repeating pattern.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+**Graph A**, with explanation.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+A increases between treatments and drops rapidly at treatment, returning to the same baseline each year. B increases overall; C has no growth or treatment effect.
+
+`r unhide()`
+
+### Question 3
+
+![](question_images/Q03.png)
+
+`r hide("Hint")`
+
+Rate = change in mass divided by change in time.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) Mass of filling. (b) **8 kg/min**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+The mass depends on elapsed time. $\text{rate}=(160-0)/(20-0)=8\text{ kg/min}$.
+
+`r unhide()`
+
+### Question 4
+
+![](question_images/Q04.png)
+
+`r hide("Hint")`
+
+Use $t=3$ and substitute $a=3000$.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) $S$. (b) **5,257 subscribers**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+The output $S$ depends on $a$ and $t$. $S=(3000+200)1.18^3=5257.3184$, so **5,257** to the nearest whole subscriber.
+
+`r unhide()`
+
+### Question 5
+
+![](question_images/Q05.png)
+
+`r hide("Hint")`
+
+A positive quadratic reaches its minimum at $x=-b/(2a)$.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) $x$ (m). (b) Quadratic. (c) **26 m**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+The minimum occurs at $x=0.8/(0.08)=10$. Substitute: $h=0.04(10)^2-0.8(10)+30=26$ m.
+
+`r unhide()`
+
+
+---
+
+## 2 Probability
+
+### Question 6
+
+![](question_images/Q06.png)
+
+`r hide("Hint")`
+
+For “or”, add group totals then subtract their intersection.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) $5/12$; (b) $8/15$; (c) $17/120$; (d) $41/60$.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+(a) $(18+24+8)/120=50/120=5/12$. (b) $(18+21+8+17)/120=64/120=8/15$. (c) $17/120$. (d) $(50+56-24)/120=82/120=41/60$.
+
+`r unhide()`
+
+### Question 7
+
+![](question_images/Q07.png)
+
+`r hide("Hint")`
+
+Use a complement, then multiplication for independent events.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) **0.2**. (b) **112 trains**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+(a) $1-0.8=0.2$. (b) $200\times0.8\times0.7=112$.
+
+`r unhide()`
+
+### Question 8
+
+![](question_images/Q08.png)
+
+`r hide("Hint")`
+
+Only nine cards remain for the second draw. For (c), use the complement of both yellow.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) First G $6/10$, Y $4/10$; after G: G $5/9$, Y $4/9$; after Y: G $6/9$, Y $3/9$. (b) $2/15$. (c) $13/15$.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+(b) $P(YY)=\frac4{10}\frac39=\frac2{15}$. (c) $1-P(YY)=1-\frac2{15}=\frac{13}{15}$.
+
+`r unhide()`
+
+### Question 9
+
+![](question_images/Q09.png)
+
+`r hide("Hint")`
+
+Start with the intersection, then subtract it from each set total.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) Fiction only **28**, both **18**, non-fiction only **17**, neither **17**. (b) **$7/20$**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Fiction only $46-18=28$; non-fiction only $35-18=17$; neither $80-28-18-17=17$. Probability $28/80=7/20$.
+
+`r unhide()`
+
+### Question 10
+
+![](question_images/Q10.png)
+
+`r hide("Hint")`
+
+Start with the centre (6), then pair-only regions, then single-only regions.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) Centre 6; MD only 9, MS only 12, DS only 8; M only 18, D only 13, S only 21, neither 13. (b) $2/25$. (c) $29/100$.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Pair-only: $15-6=9$, $18-6=12$, $14-6=8$. Single-only: $45-9-12-6=18$, $36-9-8-6=13$, $47-12-8-6=21$. (b) $8/100=2/25$. (c) $(9+12+8)/100=29/100$.
+
+`r unhide()`
+
+
+---
+
+## 3 Income and Deductions
+
+`r hide("Deductions from salaries")`
+
+![](question_images/deductions.png)
+
+`r unhide()`
+
+### Question 11
+
+![](question_images/Q11.png)
+
+`r hide("Hint")`
+
+Deduct monthly pension, income tax and NI from monthly gross.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+**Booklet: £2,154.51 per month** (subject to the tax table).
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Gross monthly $=31800/12=£2650$. Pension monthly $=31800(0.038)/12=£100.70$. Before tax: $2650-100.70-94.20=£2455.10$. The booklet answer implies monthly income tax of **£300.59**; verify against the deductions table.
+
+`r unhide()`
+
+### Question 12
+
+![](question_images/Q12.png)
+
+`r hide("Hint")`
+
+Add basic pay, overtime and commission, then subtract all deductions.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+**£728.70**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Basic $37(17.40)=£643.80$; overtime $6(34.80)=£208.80$; commission $0.04(2750)=£110$. Gross £962.60; pension £48.13. Net $962.60-48.13-118.35-67.42=£728.70$.
+
+`r unhide()`
+
+### Question 13
+
+![](question_images/Q13.png)
+
+`r hide("Hint")`
+
+Convert monthly deductions to annual. Check whether any other deduction is specified.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+**£41,736.60 from the stated deductions**. The booklet prints £38,574.60, requiring an additional unstated £3,162 deduction.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Pension $57600(0.075)=£4320$; student loan $96(12)=£1152$. Net $57600-4320-10391.40-1152=£41,736.60$. An additional £3,162, possibly NI, would be needed for the printed answer.
+
+`r unhide()`
+
+### Question 14
+
+![](question_images/Q14.png)
+
+`r hide("Hint")`
+
+Increase gross first; compute pension on the new salary.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+**Booklet: £2,823.21 per month** (subject to the tax table).
+
+`r unhide()`
+
+`r hide("Solution")`
+
+New salary $42500(1.06)=£45050$; gross monthly £3754.17; pension monthly £180.20. Before income tax: $3754.1667-180.20-18.50-216.49=£3338.98$. Printed answer implies monthly tax approximately **£515.77**.
+
+`r unhide()`
+
+
+---
+
+## 4 Errors and Tolerance
+
+### Question 15
+
+![](question_images/Q15.png)
+
+`r hide("Hint")`
+
+Relative error = absolute error / stated measurement.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) **84.4–85.6 cm**. (b) **0.00706**, or **0.706%**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Limits $85-0.6=84.4$ and $85+0.6=85.6$. Relative error $0.6/85=0.0070588\ldots$.
+
+`r unhide()`
+
+### Question 16
+
+![](question_images/Q16.png)
+
+`r hide("Hint")`
+
+Multiply 4.8 by 0.035.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) **0.168 kg**. (b) **4.632–4.968 kg**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Absolute error $4.8(0.035)=0.168$ kg; limits $4.8\pm0.168$.
+
+`r unhide()`
+
+### Question 17
+
+![](question_images/Q17.png)
+
+`r hide("Hint")`
+
+Use both upper limits; compare to $1.8(1.1)$.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) **2.3391 m²**. (b) **0.1814**, or **18.14%**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Maximum length $1.8(1.15)=2.07$; width $1.1+0.03=1.13$. Area $2.07(1.13)=2.3391$. Nominal $1.98$. Relative excess $(2.3391-1.98)/1.98=0.18136\ldots$.
+
+`r unhide()`
+
+### Question 18
+
+![](question_images/Q18.png)
+
+`r hide("Hint")`
+
+For maximum time, use maximum distance and minimum speed. Estimated relative errors add for division.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) **3 h**; (b) **3.355 h**; (c) **2.692 h**; (d) **11%**; (e) **0.33 h**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+(a) $180/60=3$. (b) $180(1.04)/[60(0.93)]=3.35484$. (c) $180(0.96)/[60(1.07)]=2.69159$. (d) $4\%+7\%=11\%$ (approximation). (e) $3(0.11)=0.33$ h.
+
+`r unhide()`
+
+
+---
+
+## 5 Effective Rates of Interest
+
+### Question 19
+
+![](question_images/Q19.png)
+
+`r hide("Hint")`
+
+Compound each rate for the correct period.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+**£4,510.41**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Balance $4200(1.068)^{3/12}(1.075)^{5/12}(1.0062)^4=£4510.41$.
+
+`r unhide()`
+
+### Question 20
+
+![](question_images/Q20.png)
+
+`r hide("Hint")`
+
+Discount the future amount over four years.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+**£7,109.79**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+$P(1.068)^4=9250$, so $P=9250/(1.068)^4=£7109.79$.
+
+`r unhide()`
+
+### Question 21
+
+![](question_images/Q21.png)
+
+`r hide("Hint")`
+
+Interest = opening balance × 0.037; capital = £450 − interest.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+**£6,405.53 outstanding after month 3**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Round each monthly interest and balance to pennies.
+
+| Month | Repayment | Interest | Capital repaid | Outstanding |
+|---:|---:|---:|---:|---:|
+| 0 | — | — | — | £7000.00 |
+| 1 | £450.00 | £259.00 | £191.00 | £6809.00 |
+| 2 | £450.00 | £251.93 | £198.07 | £6610.93 |
+| 3 | £450.00 | £244.60 | £205.40 | £6405.53 |
+
+`r unhide()`
+
+### Question 22
+
+![](question_images/Q22.png)
+
+`r hide("Hint")`
+
+Use $(1+i)^{12}=1.268$.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) **1.998% monthly**; (b) **£4,595.84** outstanding.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Monthly $i=1.268^{1/12}-1=0.019983793\ldots$. Using the unrounded rate:
+
+| Month | Repayment | Interest | Capital repaid | Outstanding |
+|---:|---:|---:|---:|---:|
+| 0 | — | — | — | £5000.00 |
+| 1 | £300.00 | £99.92 | £200.08 | £4799.92 |
+| 2 | £300.00 | £95.92 | £204.08 | £4595.84 |
+
+`r unhide()`
+
+
+---
+
+## 6 Loans
+
+### Question 23
+
+![](question_images/Q23.png)
+
+`r hide("Hint")`
+
+Compound six months at each rate in sequence.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) **£4,685.19**. (b) **£443.95**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+June balance $4500(1.084)^{1/2}=£4685.19$. December balance $4500(1.084)^{1/2}(1.009)^6=£4943.95$. Interest $4943.95-4500=£443.95$.
+
+`r unhide()`
+
+### Question 24
+
+![](question_images/Q24.png)
+
+`r hide("Hint")`
+
+On interest-only finance the capital does not fall.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) **1.503% monthly**. (b) **£15,529.91**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Loan $18000(0.85)=£15300$. Monthly rate $1.196^{1/12}-1=0.015027008$. Last interest $15300(0.015027008)=£229.91$; final capital plus interest $15300+229.91=£15529.91$.
+
+`r unhide()`
+
+### Question 25
+
+![](question_images/Q25.png)
+
+`r hide("Hint")`
+
+Apply interest to the balance remaining after the previous repayment.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+**£5,155.22** outstanding.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Month-by-month calculation:
+
+| Month | Repayment | Interest | Capital repaid | Outstanding |
+|---:|---:|---:|---:|---:|
+| 0 | — | — | — | £6000.00 |
+| 1 | £700.00 | £438.00 | £262.00 | £5738.00 |
+| 2 | £700.00 | £418.87 | £281.13 | £5456.87 |
+| 3 | £700.00 | £398.35 | £301.65 | £5155.22 |
+
+`r unhide()`
+
+### Question 26
+
+![](question_images/Q26.png)
+
+`r hide("Hint")`
+
+Convert the annual rate to an effective monthly rate before constructing the schedule.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) **1.998% monthly**. (b) **£6,569.20** outstanding.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Monthly rate $1.268^{1/12}-1=0.019983793\ldots$.
+
+| Month | Repayment | Interest | Capital repaid | Outstanding |
+|---:|---:|---:|---:|---:|
+| 0 | — | — | — | £7200.00 |
+| 1 | £350.00 | £143.88 | £206.12 | £6993.88 |
+| 2 | £350.00 | £139.76 | £210.24 | £6783.64 |
+| 3 | £350.00 | £135.56 | £214.44 | £6569.20 |
+
+`r unhide()`
+
+
+---
+
+## 7 Descriptive Statistics
+
+### Question 27
+
+![](question_images/Q27.png)
+
+`r hide("Hint")`
+
+Ask whether each is a category or measurement/count, and whether categories have an order.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+Membership **categorical nominal**; age **numerical continuous**; distance **numerical continuous**; visits **numerical discrete**; rating **categorical ordinal**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Membership labels have no order. Age and distance measure quantities, visits count whole-number events, and ratings have a natural ranking.
+
+`r unhide()`
+
+### Question 28
+
+![](question_images/Q28.png)
+
+`r hide("Hint")`
+
+Compare medians and interquartile ranges in context.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+Club A is typically **faster** and has **more variable** times.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Median A 27 min < B 29 min, so A is faster typically. IQR A $32-24=8$ min > B $31-25=6$ min, so A is less consistent.
+
+`r unhide()`
+
+### Question 29
+
+![](question_images/Q29.png)
+
+`r hide("Hint")`
+
+Consider location and time-of-day sampling bias.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+One store only; weekday mornings only.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Other Scottish stores may have different customer populations. Morning weekday customers may differ from evening/weekend customers.
+
+`r unhide()`
+
+### Question 30
+
+![](question_images/Q30.png)
+
+`r hide("Hint")`
+
+Think about the length of a school period and a timer left running.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) **98 min**. (b) Implausible in one period; assessment may have been left running. (c) Check record and ask pupil.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+The other times are 18–24 minutes. Verify the source and investigate before removing the unusual observation.
+
+`r unhide()`
+
+### Question 31
+
+![](question_images/Q31.png)
+
+`r hide("Hint")`
+
+Compare standard deviations and sample sizes.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) **B**. (b) **B**, smaller sample.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+B has SD 7.9 > 4.2, so greater spread. Its 25 observations are more prone to sampling variation than A’s 80, assuming comparable sampling methods.
+
+`r unhide()`
+
+### Question 32
+
+![](question_images/Q32.png)
+
+`r hide("Hint")`
+
+Consider sampling variation and representation across year groups.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+Very small sample; may not represent all year groups.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+A sample of five gives a highly variable mean. Random selection can still produce an unbalanced sample, omitting important pupil groups.
+
+`r unhide()`
+
+### Question 33
+
+![](question_images/Q33.png)
+
+`r hide("Hint")`
+
+Who chooses to respond?
+
+`r unhide()`
+
+`r hide("Answer")`
+
+**Self-selection bias**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+People with strong views may respond disproportionately; website visitors are not necessarily representative of the population.
+
+`r unhide()`
+
+
+---
+
+## 8 Linear Regression
+
+### Question 34
+
+![](question_images/Q34.png)
+
+`r hide("Hint")`
+
+Include direction, strength, form and context.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) Moderate negative linear relationship. (b) $r\approx-0.586$: moderate negative linear association.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Hot-drink sales tend to decrease as temperatures increase, but with considerable scatter. The negative sign indicates direction; magnitude 0.586 indicates moderate linear association, not causation.
+
+`r unhide()`
+
+### Question 35
+
+![](question_images/Q35.png)
+
+`r hide("Hint")`
+
+35 km is inside the observed range: interpolation.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) **1.105 min per km**; **44.817 min at zero km**. (b) **83.492 min**, reasonably reliable interpolation.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Each extra km adds 1.105 predicted minutes. Intercept at 0 km is outside observed range and may lack practical meaning. $44.817+1.105(35)=83.492$ min; 35 lies inside 5–60 km.
+
+`r unhide()`
+
+
+---
+
+## 9 PERT and Gantt Charts
+
+### Question 36
+
+![](question_images/Q36.png)
+
+`r hide("Hint")`
+
+Forward pass for earliest times, backward pass for latest times. Float = latest start minus earliest start.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a–b) See tables. (c) **2 days**. (d) **A–C–G–H–I** (20 days).
+
+`r unhide()`
+
+`r hide("Solution")`
+
+PERT timings:
+
+|Task|ES|Duration|EF|LS|LF|Float|
+|:--:|--:|--:|--:|--:|--:|--:|
+|A|0|2|2|0|2|0|
+|B|2|4|6|4|8|2|
+|C|2|9|11|2|11|0|
+|D|2|6|8|11|17|9|
+|E|2|2|4|6|8|4|
+|F|6|3|9|8|11|2|
+|G|11|2|13|11|13|0|
+|H|13|4|17|13|17|0|
+|I|17|3|20|17|20|0|
+
+Gantt bars (start–finish): A 0–2, B 2–6, C 2–11, D 2–8, E 2–4, F 6–9, G 11–13, H 13–17, I 17–20. F float $8-6=2$ days. Zero-float chain A–C–G–H–I takes 20 days.
+
+`r unhide()`
+
+### Question 37
+
+![](question_images/Q37.png)
+
+`r hide("Hint")`
+
+Two critical chains take eight hours with unlimited employees. With two employees, resource limits may extend the project.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) **A–B–H–I** and **C–D–E–H–I**. (c) **10 hours**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+PERT (earliest start, duration, latest finish, float): A (0,2,2,0); B (2,4,6,0); C (0,2,2,0); D (2,2,4,0); E (4,2,6,0); F (0,1,4,3); G (1,2,6,3); H (6,1,7,0); I (7,1,8,0).
+
+Before H, tasks A–G require 15 employee-hours, at least 7.5 elapsed hours with two staff. With whole-hour non-preemptive tasks H cannot begin before hour 8; H and I add 2 hours, giving at least 10. Achieve this with Employee 1: A 0–2, B 2–6, G 6–8, H 8–9, I 9–10; Employee 2: F 0–1, C 1–3, D 3–5, E 5–7. All dependencies hold.
+
+`r unhide()`
+
+
+---
+
+## 10 Excel Skills
+
+### Question 38
+
+![](question_images/Q38.png)
+
+`r hide("Hint")`
+
+Convert annual effective rate to monthly, then apply deposits and interest in the correct order.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) **£3,390.15** (assuming five £500 deposits at the start of months 1–5). (b) **Earns interest**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Monthly rate $i=1.097^{1/12}-1$. If £500 is deposited at the beginning of months 1–5, balance at end of month 5 is $800(1+i)^5+500\sum_{k=1}^{5}(1+i)^k$. In Excel use `=(1+9.7%)^(1/12)-1` and `(opening+deposit)*(1+monthly_rate)`. This gives **£3,390.15**, rounding the final balance to pennies. Check the provided spreadsheet’s timing convention.
+
+`r unhide()`
+
+### Question 39
+
+![](question_images/Q39.png)
+
+`r hide("Hint")`
+
+Loan is 85% of purchase price. Solve the 24-month balance recurrence, rounding repayment up to pennies.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) **£1,312.40 per month**. (b) **85%**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Initial loan $=160000(0.85)=£136000$. Monthly $i=1.062^{1/12}-1$. After 24 payments $B=136000(1+i)^{24}-R[(1+i)^{24}-1]/i$. Set $B=120000$ and solve: $R=£1312.39909\ldots$. Round **up** to £1,312.40 so the final balance is no more than £120,000; verify by spreadsheet. LTV $=136000/160000=85\%$.
+
+`r unhide()`
+
+### Question 40
+
+![](question_images/Q40.png)
+
+`r hide("Hint")`
+
+Use Goal Seek to make final loan balance zero, changing monthly interest rate.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) **46.24% effective annually**. (b) **Affordability/income** and **credit history**.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Borrowed capital $5700(0.8)=£4560$. Solve $4560=275.63\sum_{k=1}^{23}(1+i)^{-k}+275.24(1+i)^{-24}$ for monthly $i$ using Goal Seek. Solving gives $i\approx0.03218016$ per month, so annual effective rate $=(1.03218016)^{12}-1\approx0.4624=\boxed{46.24\%}$. Lender also considers existing debts and credit record.
+
+`r unhide()`
+
+
+---
+
+## 11 RStudio Skills
+
+### Question 41
+
+![](question_images/Q41.png)
+
+`r hide("Hint")`
+
+Ports are counted. Use `table`, `pie`, `mean` and `sd`.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) **Numerical discrete**. (b–d) Compare your output with the completed solutions on the revision website.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Import and run:
+
+```{r eval=FALSE}
+laptops <- read.csv("Q39Laptops.csv")
+pie(table(laptops$operating.system))
+table(laptops$operating.system, laptops$charger.included)
+mean(laptops$selling.price, na.rm=TRUE)
+sd(laptops$selling.price, na.rm=TRUE)
+```
+
+`sd` computes sample standard deviation. Actual numerical results require the CSV.
+
+`r unhide()`
+
+### Question 42
+
+![](question_images/Q42.png)
+
+`r hide("Hint")`
+
+Compare medians for typical caffeine and IQRs for variability.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) Comparative boxplots. (b) Two comments about median and IQR, based on the file.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+Inspect `names(coffee)` after import, then use the correct column names (shown here as `chain` and `caffeine`):
+
+```{r eval=FALSE}
+coffee <- read.csv("Q40Coffee.csv")
+names(coffee)
+boxplot(caffeine ~ chain, data=coffee, ylab="Caffeine (mg)")
+aggregate(caffeine ~ chain, data=coffee, median)
+aggregate(caffeine ~ chain, data=coffee, IQR)
+```
+
+State which chain has the higher median (or if similar) and which has larger IQR (or if similar).
+
+`r unhide()`
+
+### Question 43
+
+![](question_images/Q43.png)
+
+`r hide("Hint")`
+
+Height is on the vertical axis. Check whether 20 inches is within observed diameters.
+
+`r unhide()`
+
+`r hide("Answer")`
+
+(a) Scatterplot with fitted line. (b) Correlation with direction and strength. (c) Predicted height and interpolation/extrapolation comment, using the CSV.
+
+`r unhide()`
+
+`r hide("Solution")`
+
+After inspecting `names(trees)`, assuming columns `diameter` and `height`:
+
+```{r eval=FALSE}
+trees <- read.csv("Q41Trees.csv")
+names(trees)
+plot(trees$diameter, trees$height, xlab="Diameter (inches)", ylab="Height (feet)")
+fit <- lm(height ~ diameter, data=trees)
+abline(fit, col="blue")
+cor(trees$diameter, trees$height, use="complete.obs")
+predict(fit, newdata=data.frame(diameter=20))
+range(trees$diameter, na.rm=TRUE)
+```
+
+Interpret correlation in context. Predictions within the observed diameter range are generally more reliable than extrapolation.
+
+`r unhide()`
+
